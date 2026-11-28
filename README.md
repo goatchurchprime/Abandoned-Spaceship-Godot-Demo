@@ -37,6 +37,8 @@ reflection-probe composition while reducing recurring GPU cost:
 - multi-bulb fixtures retain their authored illumination but use one central,
   zero-size shadow caster, avoiding overlapping silhouettes that recreate a
   sharp umbra and widening penumbra;
+- the legacy long-range sun spotlight still contributes its authored light but
+  no longer overlays a second noisy shadow on the directional sun;
 - Steam Frame builds disable TAA and select Godot's Mobile renderer through
   platform feature overrides, while desktop keeps Forward+;
 

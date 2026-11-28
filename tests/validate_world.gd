@@ -41,14 +41,14 @@ func _initialize() -> void:
 	_assert(fill_light.directional_shadow_blend_splits, "desktop shadow cascades blend smoothly")
 	_assert(is_equal_approx(fill_light.directional_shadow_max_distance, 60.0), "desktop shadow range preserves texel density")
 	_assert(is_zero_approx(fill_light.light_angular_distance), "desktop light avoids variable-width PCSS penumbrae")
-	_assert(is_equal_approx(fill_light.shadow_blur, 2.0), "desktop light uses a uniform filtered penumbra")
+	_assert(is_equal_approx(fill_light.shadow_blur, 1.0), "desktop light avoids an oversized noisy filter kernel")
 	_assert(ProjectSettings.get_setting("rendering/lights_and_shadows/soft_shadow_filter_quality") == 4, "desktop soft-shadow filtering is high quality")
 	var lights := world.get_node("Hangar/Lights")
 	_assert((lights.get_node("FloorLamp/OmniFloor") as OmniLight3D).shadow_enabled, "floor lamp has one shadow caster")
 	_assert(not (lights.get_node("FloorLamp/OmniFloor2") as OmniLight3D).shadow_enabled, "floor lamp fill lights do not overlap shadows")
 	_assert((lights.get_node("DoorLamp/OmniDoor3") as OmniLight3D).shadow_enabled, "door lamp has one shadow caster")
 	_assert(is_zero_approx((lights.get_node("DoorLamp/OmniDoor3") as OmniLight3D).light_size), "door shadow caster avoids contact hardening")
-	_assert(is_zero_approx((lights.get_node("SunSpot") as SpotLight3D).light_size), "sun spot avoids contact hardening")
+	_assert(not (lights.get_node("SunSpot") as SpotLight3D).shadow_enabled, "legacy sun spot does not duplicate directional shadows")
 	var blockers := world.get_node("Hangar/Blockers") as Node3D
 	_assert(not blockers.visible, "shadow-only ivy blockers are hidden")
 	var camera := world.get_node("Hangar/FreeLookCamera") as Camera3D

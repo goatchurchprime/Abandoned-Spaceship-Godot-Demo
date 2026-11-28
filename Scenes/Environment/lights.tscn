@@ -21,7 +21,6 @@ light_volumetric_fog_energy = 0.0
 light_specular = 0.0
 light_bake_mode = 1
 shadow_enabled = true
-shadow_blur = 2.0
 omni_range = 4096.0
 omni_attenuation = 1.7411
 
@@ -75,7 +74,6 @@ light_volumetric_fog_energy = 0.0
 light_specular = 0.0
 light_bake_mode = 1
 shadow_enabled = true
-shadow_blur = 2.0
 omni_range = 4096.0
 omni_attenuation = 1.7411
 
@@ -128,7 +126,6 @@ light_volumetric_fog_energy = 0.0
 light_specular = 0.0
 light_bake_mode = 1
 shadow_enabled = false
-shadow_blur = 2.0
 omni_range = 10.0
 omni_attenuation = 2.07053
 
@@ -140,7 +137,6 @@ light_volumetric_fog_energy = 0.0
 light_specular = 0.0
 light_bake_mode = 1
 shadow_enabled = true
-shadow_blur = 2.0
 omni_range = 10.0
 omni_attenuation = 2.07053
 
@@ -152,7 +148,6 @@ light_volumetric_fog_energy = 0.0
 light_specular = 0.0
 light_bake_mode = 1
 shadow_enabled = false
-shadow_blur = 2.0
 omni_range = 10.0
 omni_attenuation = 2.07053
 
@@ -165,7 +160,6 @@ light_volumetric_fog_energy = 6.028
 light_specular = 0.0
 light_bake_mode = 1
 shadow_enabled = false
-shadow_blur = 2.0
 omni_range = 7.172
 
 [node name="OmniDoor5" type="OmniLight3D" parent="DoorLamp"]
@@ -177,7 +171,6 @@ light_volumetric_fog_energy = 0.0
 light_specular = 0.0
 light_bake_mode = 1
 shadow_enabled = false
-shadow_blur = 2.0
 omni_range = 7.172
 
 [node name="CeilingLamp" parent="." instance=ExtResource("2_6ppw6")]
@@ -282,8 +275,7 @@ light_indirect_energy = 100.0
 light_volumetric_fog_energy = 0.0
 light_specular = 0.0
 light_bake_mode = 1
-shadow_enabled = true
-shadow_blur = 2.0
+shadow_enabled = false
 spot_range = 4096.0
 spot_angle = 40.29
 spot_angle_attenuation = 0.000122069
