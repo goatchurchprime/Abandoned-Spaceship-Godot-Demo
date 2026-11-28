@@ -1,30 +1,63 @@
-# Abandoned-Spaceship-Godot-Demo
-Godot 4 demo scene of an abandoned spaceship in an overgrown hangar.
+# Abandoned Spaceship — XR world fork
 
-![Screenshot](Screenshots/Screenshot1.jpg)
+An atmospheric indoor spaceship hangar by Jaanus Jaggo (Perfoon), migrated to
+Godot 4.7 and prepared as a self-contained world payload for the Headpat World
+XR/networking project.
 
-## How to install
-1. Download the project
-2. Open the project.godot with Godot 4.0
-3. Run the Main.scene (default scene)
-4. WASD to move, hold SHFIT for sprinting, ESC to open menu
+![Hangar screenshot](Screenshots/Screenshot1.jpg)
 
-![Screenshot](Screenshots/Screenshot3.jpg)
+## Which scene to use
 
-## Features
-1. Shows the light baking setup in Godot. Lightmaps are baked for Hangar and Outside scene separately.
-2. Has trim sheet based materials with custom shader for color changing.
-3. Has vertex color based terrain material for blending between different ground textures.
-4. Animated in-world video display on the arcade machine.
-5. Uses Godot Volumetric fog, SSIL, SSAO and Temporal antialiasing.
-6. Uses reflection probes for the reflections.
+- `World/WorldFrame.tscn` is the XR integration scene. It contains the indoor
+  hangar only and deliberately has no XR, avatar, networking, or addon
+  dependency. Mount it under the host project's world node.
+- `Scenes/Main.tscn` is the original desktop beauty/reference scene, including
+  the outside environment, menu, and desktop controller.
 
-![Screenshot](Screenshots/Screenshot2.jpg)
+Open `project.godot` with Godot 4.7 or later. Running the project opens the
+desktop reference scene; use WASD to move, Shift to sprint, and Escape for its
+menu.
 
-## Additional Information
-If you like my work, check out my game [BLASTRONAUT](https://store.steampowered.com/app/1392650/BLASTRONAUT/) as well.
+## XR performance pass
 
-## Included plugins and assets
-[Simple Free-Look Camera](https://github.com/adamviola/simple-free-look-camera) by Adam Viola
+The XR frame preserves the authored lightmaps, materials, trim sheets, and
+reflection-probe composition while reducing recurring GPU cost:
 
-Ground textures from [Polyhaven](https://polyhaven.com/textures) CC0
+- post-process SSAO, SSIL, glow, TAA, and volumetric fog are absent from the XR
+  environment;
+- lightweight depth fog keeps the hangar's atmosphere;
+- 10,000 dust particles are reduced to 1,200;
+- reflection captures and the avatar fill light do not render dynamic shadows;
+- shadow-only ivy blockers are hidden;
+- reflection-probe resolution is 128 and 4× MSAA replaces TAA;
+- Steam Frame builds select Godot's Mobile renderer through the platform
+  feature override, while desktop keeps Forward+ for the beauty scene.
+
+The host XR/networking project remains responsible for its GodotEnv manifest,
+addons, XR origin, avatars, and networking. This repository does not vendor or
+patch those dependencies.
+
+## Godot 4.7 migration
+
+The GLB imports use current Godot naming rules. Scene overrides and the 20
+affected baked-lightmap paths were migrated to the resulting `_001` node names,
+retaining all 267 lightmap users and the original baked textures. Legacy mesh
+resources and import metadata were resaved by Godot 4.7.
+
+`tools/migrate_lightmap_paths.gd` documents the one-time deterministic
+lightmap migration. It is idempotent.
+
+## Authorship and license
+
+The original project and artwork are by [Jaanus Jaggo / Perfoon](https://github.com/perfoon/Abandoned-Spaceship-Godot-Demo).
+The assets are **CC BY-NC 4.0** and the code is MIT; see [LICENSE](LICENSE).
+This fork is therefore suitable for the requested non-commercial world, but
+commercial use of the assets requires permission from the artist.
+
+Included upstream components:
+
+- [Simple Free-Look Camera](https://github.com/adamviola/simple-free-look-camera)
+  by Adam Viola.
+- Ground textures from [Poly Haven](https://polyhaven.com/textures), CC0.
+
+![Hangar screenshot](Screenshots/Screenshot3.jpg)

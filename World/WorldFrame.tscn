@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" uid="uid://b11dhc2mlx4d4" path="res://Scenes/Hangar.tscn" id="1_hangar"]
+[ext_resource type="Environment" path="res://Scenes/Environment/environment_xr.tres" id="2_environment"]
+
+[node name="WorldFrame" type="Node3D"]
+
+[node name="Hangar" parent="." instance=ExtResource("1_hangar")]
+
+[node name="FreeLookCamera" parent="Hangar" index="0"]
+process_mode = 4
+current = false
+
+[node name="WorldEnvironment" parent="Hangar" index="2"]
+environment = ExtResource("2_environment")
+
+[node name="ReflectionProbe" parent="Hangar/WorldEnvironment" index="0"]
+enable_shadows = false
+
+[node name="ReflectionProbe4" parent="Hangar/WorldEnvironment" index="1"]
+enable_shadows = false
+
+[node name="ReflectionProbe5" parent="Hangar/WorldEnvironment" index="2"]
+enable_shadows = false
+
+[node name="ReflectionProbe3" parent="Hangar/WorldEnvironment" index="3"]
+enable_shadows = false
+
+[node name="ReflectionProbe2" parent="Hangar/WorldEnvironment" index="4"]
+enable_shadows = false
+
+[node name="DustParticles" parent="Hangar" index="5"]
+amount = 1200
+
+[node name="DirectionalLight3D" parent="Hangar" index="6"]
+light_volumetric_fog_energy = 0.0
+shadow_enabled = false
+
+[node name="Blockers" parent="Hangar" index="7"]
+visible = false
+
+[editable path="Hangar"]

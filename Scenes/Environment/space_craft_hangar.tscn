@@ -68,14 +68,14 @@ shape = SubResource("BoxShape3D_enpou")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LandingGear/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_fo3a0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="LandingGear001" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="LandingGear_001" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LandingGear001/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LandingGear_001/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_s1fnd")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="LandingGear002" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="LandingGear_002" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LandingGear002/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LandingGear_002/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_84xo6")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ramp" index="0"]
@@ -115,35 +115,35 @@ shape = SubResource("ConcavePolygonShape3D_qtfon")
 [node name="Ceiling" parent="." index="9"]
 surface_material_override/0 = ExtResource("2_jexqu")
 
-[node name="Ceiling001" parent="." index="16"]
+[node name="Ceiling_001" parent="." index="16"]
 surface_material_override/0 = ExtResource("2_jexqu")
 
-[node name="Ceiling002" parent="." index="24"]
+[node name="Ceiling_002" parent="." index="24"]
 surface_material_override/0 = ExtResource("2_jexqu")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Wall001" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall_001" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall001/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_001/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_2n281")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Wall002" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall_002" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall002/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_002/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_6vgyg")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Wall003" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall_003" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall003/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_003/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_dfkx8")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Wall004" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall_004" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall004/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_004/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_o055d")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Wall005" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall_005" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall005/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_005/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_5vlgx")
 
 [node name="Pillar" parent="." index="30"]
@@ -154,7 +154,7 @@ surface_material_override/0 = ExtResource("2_jexqu")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_k2211")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Wall006" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall_006" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall006/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_006/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_rcslx")
