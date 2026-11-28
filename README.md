@@ -1,8 +1,7 @@
 # Abandoned Spaceship — XR world fork
 
 An atmospheric indoor spaceship hangar by Jaanus Jaggo (Perfoon), migrated to
-Godot 4.7 and prepared as a self-contained world payload for the Headpat World
-XR/networking project.
+Godot 4.7 and prepared as a standalone XR/networking project.
 
 ![Hangar screenshot](Screenshots/Screenshot1.jpg)
 
@@ -20,22 +19,23 @@ Open `project.godot` with Godot 4.7 or later. Running the project opens the
 solo XR composition. In the absence of an OpenXR headset it falls back to the
 shared XR simulator.
 
-## Shared XR dependency
+## Install the XR dependencies
 
-This checkout expects `GenericXRWorld` beside it and tracks a relative symlink
-from `addons` to `../GenericXRWorld/addons`. That keeps the XR, avatar,
-networking, and voice addons on the same source revision without copying or
-patching installed dependencies:
+The project owns a reproducible GodotEnv manifest. Install its pinned XR,
+avatar, networking, voice, and optional spatial-audio dependencies after a
+fresh clone:
 
-```text
-XRWorlds/
-├── GenericXRWorld/
-└── HeadpatWorld/
+```sh
+dotnet tool restore
+dotnet tool run godotenv addons install
 ```
 
-Run `MainNetworking.tscn` to join through the Generic XR networking stack. The
-top-level compositions and OpenXR action map are intentionally byte-for-byte
-compatible with Generic XR World; only `World/WorldFrame.tscn` changes.
+`xr-system` and `xr-networking` come from an exact Generic XR World commit;
+the remaining dependencies are pinned to exact commits or releases. Generated
+`addons/` content and the `.addons/` download cache are ignored and must not be
+edited locally. Run `MainNetworking.tscn` to join through the Generic XR
+networking stack. The two top-level compositions and OpenXR action map remain
+compatible with Generic XR World; only `World/WorldFrame.tscn` is world-specific.
 
 ## XR performance pass
 

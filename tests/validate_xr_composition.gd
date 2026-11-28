@@ -12,7 +12,7 @@ func _run() -> void:
 	await _validate_scene("res://MainSolo.tscn", false)
 	await _validate_scene("res://MainNetworking.tscn", true)
 	if not _failed:
-		print("Headpat solo and networking compositions passed")
+		print("Abandoned Spaceship solo and networking compositions passed")
 	quit(1 if _failed else 0)
 
 
@@ -34,7 +34,7 @@ func _validate_scene(path: String, expect_networking: bool) -> void:
 			var avatar := avatars.get_child(0)
 			_assert(avatar.has_method("PF_processlocalavatarposition"),
 				"%s local avatar implements the player-frame contract" % path)
-	_assert(main.has_node("WorldFrame/Hangar"), "%s mounts the Headpat world" % path)
+	_assert(main.has_node("WorldFrame/Hangar"), "%s mounts the Abandoned Spaceship world" % path)
 	_assert(main.has_node("XRMultiplayerSystem") == expect_networking,
 		"%s networking composition matches its role" % path)
 	var simulator := main.get_node("XRSystem/XROrigin3D/XRSimulator")

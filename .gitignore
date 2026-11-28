@@ -1,6 +1,10 @@
 # Godot 4+ specific ignores
 .godot/
 
+# GodotEnv generated dependencies and download cache
+/addons/
+/.addons/
+
 # Godot-specific ignores
 .import/
 export.cfg
