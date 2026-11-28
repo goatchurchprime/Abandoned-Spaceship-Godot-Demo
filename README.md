@@ -31,8 +31,9 @@ reflection-probe composition while reducing recurring GPU cost:
 - shadow-only ivy blockers are hidden;
 - reflection-probe resolution is 128 and 4× MSAA keeps foliage edges stable;
 - desktop beauty keeps TAA to resolve the authored soft-shadow dithering;
-- the desktop sun uses four blended cascades and high-quality PCSS filtering,
-  rounding low-resolution shadow-map contours into a natural penumbra;
+- the desktop sun uses four blended cascades and high-quality fixed-radius PCF
+  filtering, giving the stylized scene a consistent penumbra instead of PCSS's
+  mixture of contact-sharp and distance-softened edges;
 - Steam Frame builds disable TAA and select Godot's Mobile renderer through
   platform feature overrides, while desktop keeps Forward+;
 
