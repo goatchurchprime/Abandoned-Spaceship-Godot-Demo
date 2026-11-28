@@ -409,8 +409,12 @@ light_energy = 0.7
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 20.0
 light_bake_mode = 0
+light_angular_distance = 0.5
 shadow_enabled = true
-directional_shadow_mode = 0
+shadow_blur = 1.5
+directional_shadow_mode = 2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 60.0
 
 [node name="Blockers" type="Node3D" parent="."]
 

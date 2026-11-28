@@ -29,13 +29,17 @@ reflection-probe composition while reducing recurring GPU cost:
 - 10,000 dust particles are reduced to 1,200;
 - reflection captures and the avatar fill light do not render dynamic shadows;
 - shadow-only ivy blockers are hidden;
-- reflection-probe resolution is 128 and 4× MSAA replaces TAA;
-- Steam Frame builds select Godot's Mobile renderer through the platform
-  feature override, while desktop keeps Forward+ for the beauty scene.
+- reflection-probe resolution is 128 and 4× MSAA keeps foliage edges stable;
+- desktop beauty keeps TAA to resolve the authored soft-shadow dithering;
+- the desktop sun uses four blended cascades and high-quality PCSS filtering,
+  rounding low-resolution shadow-map contours into a natural penumbra;
+- Steam Frame builds disable TAA and select Godot's Mobile renderer through
+  platform feature overrides, while desktop keeps Forward+;
 
 The host XR/networking project remains responsible for its GodotEnv manifest,
 addons, XR origin, avatars, and networking. This repository does not vendor or
-patch those dependencies.
+patch those dependencies. Other XR targets should set their root viewport's
+antialiasing policy in the host project.
 
 ## Godot 4.7 migration
 

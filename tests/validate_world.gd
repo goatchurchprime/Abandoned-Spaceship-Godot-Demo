@@ -28,10 +28,20 @@ func _initialize() -> void:
 	_assert(not environment.ssil_enabled, "XR environment disables SSIL")
 	_assert(not environment.glow_enabled, "XR environment disables glow")
 	_assert(not environment.volumetric_fog_enabled, "XR environment disables volumetric fog")
+	_assert(ProjectSettings.get_setting("rendering/anti_aliasing/quality/use_taa"), "desktop beauty enables TAA")
+	_assert(ProjectSettings.has_setting("rendering/anti_aliasing/quality/use_taa.steam_frame"), "Steam Frame has a TAA override")
+	_assert(not ProjectSettings.get_setting("rendering/anti_aliasing/quality/use_taa.steam_frame"), "Steam Frame disables TAA")
+	var vegetation := load("res://Materials/Vegetation/Vegetation.tres") as BaseMaterial3D
+	_assert(vegetation.alpha_antialiasing_mode == BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE, "foliage uses alpha-to-coverage")
 	var particles := world.get_node("Hangar/DustParticles") as GPUParticles3D
 	_assert(particles.amount == 1200, "XR dust budget is 1,200 particles")
 	var fill_light := world.get_node("Hangar/DirectionalLight3D") as DirectionalLight3D
 	_assert(not fill_light.shadow_enabled, "XR avatar fill light disables shadows")
+	_assert(fill_light.directional_shadow_mode == DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS, "desktop light uses four shadow cascades")
+	_assert(fill_light.directional_shadow_blend_splits, "desktop shadow cascades blend smoothly")
+	_assert(is_equal_approx(fill_light.directional_shadow_max_distance, 60.0), "desktop shadow range preserves texel density")
+	_assert(is_equal_approx(fill_light.light_angular_distance, 0.5), "desktop light enables PCSS penumbrae")
+	_assert(ProjectSettings.get_setting("rendering/lights_and_shadows/soft_shadow_filter_quality") == 4, "desktop soft-shadow filtering is high quality")
 	var blockers := world.get_node("Hangar/Blockers") as Node3D
 	_assert(not blockers.visible, "shadow-only ivy blockers are hidden")
 	var camera := world.get_node("Hangar/FreeLookCamera") as Camera3D
