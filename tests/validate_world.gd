@@ -51,8 +51,6 @@ func _initialize() -> void:
 	_assert(not (lights.get_node("SunSpot") as SpotLight3D).shadow_enabled, "legacy sun spot does not duplicate directional shadows")
 	var blockers := world.get_node("Hangar/Blockers") as Node3D
 	_assert(not blockers.visible, "shadow-only ivy blockers are hidden")
-	var camera := world.get_node("Hangar/FreeLookCamera") as Camera3D
-	_assert(camera.process_mode == Node.PROCESS_MODE_DISABLED, "desktop camera processing is disabled")
 	if not _failed:
 		print("WorldFrame validation passed")
 	world.queue_free()

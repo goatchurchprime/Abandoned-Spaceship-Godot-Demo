@@ -8,15 +8,34 @@ XR/networking project.
 
 ## Which scene to use
 
-- `World/WorldFrame.tscn` is the XR integration scene. It contains the indoor
-  hangar only and deliberately has no XR, avatar, networking, or addon
-  dependency. Mount it under the host project's world node.
+- `MainSolo.tscn` runs the world with the shared XR rig and local avatar.
+- `MainNetworking.tscn` adds the shared multiplayer and voice system used by
+  Generic XR World.
+- `World/WorldFrame.tscn` is the reusable art payload. It contains the indoor
+  hangar only and deliberately has no XR, avatar, networking, or addon logic.
 - `Scenes/Main.tscn` is the original desktop beauty/reference scene, including
   the outside environment, menu, and desktop controller.
 
 Open `project.godot` with Godot 4.7 or later. Running the project opens the
-desktop reference scene; use WASD to move, Shift to sprint, and Escape for its
-menu.
+solo XR composition. In the absence of an OpenXR headset it falls back to the
+shared XR simulator.
+
+## Shared XR dependency
+
+This checkout expects `GenericXRWorld` beside it and tracks a relative symlink
+from `addons` to `../GenericXRWorld/addons`. That keeps the XR, avatar,
+networking, and voice addons on the same source revision without copying or
+patching installed dependencies:
+
+```text
+XRWorlds/
+├── GenericXRWorld/
+└── HeadpatWorld/
+```
+
+Run `MainNetworking.tscn` to join through the Generic XR networking stack. The
+top-level compositions and OpenXR action map are intentionally byte-for-byte
+compatible with Generic XR World; only `World/WorldFrame.tscn` changes.
 
 ## XR performance pass
 
@@ -64,10 +83,8 @@ The assets are **CC BY-NC 4.0** and the code is MIT; see [LICENSE](LICENSE).
 This fork is therefore suitable for the requested non-commercial world, but
 commercial use of the assets requires permission from the artist.
 
-Included upstream components:
-
-- [Simple Free-Look Camera](https://github.com/adamviola/simple-free-look-camera)
-  by Adam Viola.
-- Ground textures from [Poly Haven](https://polyhaven.com/textures), CC0.
+Ground textures from [Poly Haven](https://polyhaven.com/textures), CC0, remain
+included. The upstream Simple Free-Look Camera was removed because XR and
+desktop simulation now use the shared XR rig.
 
 ![Hangar screenshot](Screenshots/Screenshot3.jpg)

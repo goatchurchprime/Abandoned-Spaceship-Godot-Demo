@@ -7,11 +7,7 @@
 
 [node name="Hangar" parent="." instance=ExtResource("1_hangar")]
 
-[node name="FreeLookCamera" parent="Hangar" index="0"]
-process_mode = 4
-current = false
-
-[node name="WorldEnvironment" parent="Hangar" index="2"]
+[node name="WorldEnvironment" parent="Hangar" index="1"]
 environment = ExtResource("2_environment")
 
 [node name="ReflectionProbe" parent="Hangar/WorldEnvironment" index="0"]
@@ -29,14 +25,14 @@ enable_shadows = false
 [node name="ReflectionProbe2" parent="Hangar/WorldEnvironment" index="4"]
 enable_shadows = false
 
-[node name="DustParticles" parent="Hangar" index="5"]
+[node name="DustParticles" parent="Hangar" index="4"]
 amount = 1200
 
-[node name="DirectionalLight3D" parent="Hangar" index="6"]
+[node name="DirectionalLight3D" parent="Hangar" index="5"]
 light_volumetric_fog_energy = 0.0
 shadow_enabled = false
 
-[node name="Blockers" parent="Hangar" index="7"]
+[node name="Blockers" parent="Hangar" index="6"]
 visible = false
 
 [editable path="Hangar"]
