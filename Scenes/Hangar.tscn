@@ -1,7 +1,5 @@
-[gd_scene load_steps=18 format=3 uid="uid://b11dhc2mlx4d4"]
+[gd_scene load_steps=16 format=3 uid="uid://b11dhc2mlx4d4"]
 
-[ext_resource type="PackedScene" uid="uid://df3v8ucyursk8" path="res://Scenes/Environment/world_environment.tscn" id="2_jfjns"]
-[ext_resource type="LightmapGIData" path="res://Scenes/Hangar.lmbake" id="2_p7gdw"]
 [ext_resource type="PackedScene" uid="uid://ccjmuj0wg0hgi" path="res://Scenes/Environment/space_craft_hangar.tscn" id="4_i7o5f"]
 [ext_resource type="PackedScene" uid="uid://vg8yuihj5huq" path="res://Models/Objects/ivy_tall.tscn" id="6_wgo3n"]
 [ext_resource type="PackedScene" uid="uid://bcsucihl18y5w" path="res://Models/Objects/ivy_wide.tscn" id="7_2udxq"]
@@ -19,21 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://blkf2n5onfgjs" path="res://Models/Objects/hammock.tscn" id="34_ybw4i"]
 
 [node name="Hangar" type="Node3D"]
-
-[node name="LightmapGI" type="LightmapGI" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00251019, -0.0179954, -0.034831)
-interior = true
-quality = 2
-max_texture_size = 2048
-generate_probes_subdiv = 3
-light_data = ExtResource("2_p7gdw")
-
-[node name="WorldEnvironment" parent="." instance=ExtResource("2_jfjns")]
-
-[node name="ReflectionProbe3" parent="WorldEnvironment" index="3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00711516, 2.45419, -10.4383)
-size = Vector3(3.7, 5, 6)
-origin_offset = Vector3(0, 0.5, 0)
 
 [node name="SpaceCraftHangar" parent="." instance=ExtResource("4_i7o5f")]
 
@@ -399,18 +382,6 @@ skeleton = NodePath("../..")
 
 [node name="DustParticles" parent="." instance=ExtResource("11_kax4s")]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.392858, -0.58053, 0.713195, 0.0693911, 0.792053, 0.606496, -0.916977, -0.188777, 0.351448, 11.6121, 4.52298, 5.27435)
-light_color = Color(1, 0.87451, 0.623529, 1)
-light_energy = 0.7
-light_indirect_energy = 0.0
-light_volumetric_fog_energy = 8.0
-light_bake_mode = 0
-shadow_enabled = true
-directional_shadow_mode = 2
-directional_shadow_blend_splits = true
-directional_shadow_max_distance = 60.0
-
 [node name="Blockers" type="Node3D" parent="."]
 
 [node name="Ivy_ShadowMesh" parent="Blockers" instance=ExtResource("12_saeyw")]
@@ -449,5 +420,3 @@ surface_material_override/0 = null
 
 [node name="Lights" parent="." instance=ExtResource("33_bgp0h")]
 visible = true
-
-[editable path="WorldEnvironment"]

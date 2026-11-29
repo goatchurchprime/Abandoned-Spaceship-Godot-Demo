@@ -47,14 +47,14 @@ func _process(delta: float) -> void:
 func _bind_world() -> void:
 	var world := get_parent()
 	var hangar := world.get_node("Hangar")
-	_environment = (hangar.get_node("WorldEnvironment") as WorldEnvironment).environment
+	_environment = (world.get_node("WorldEnvironment") as WorldEnvironment).environment
 	_dust = hangar.get_node("DustParticles") as GPUParticles3D
 	_blockers = hangar.get_node("Blockers") as Node3D
-	for node in hangar.find_children("*", "Light3D", true, false):
+	for node in world.find_children("*", "Light3D", true, false):
 		var light := node as Light3D
 		_lights.append(light)
 		_light_shadow_defaults[light] = light.shadow_enabled
-	for node in hangar.get_node("WorldEnvironment").get_children():
+	for node in world.get_node("WorldEnvironment").get_children():
 		if node is ReflectionProbe:
 			_probes.append(node as ReflectionProbe)
 

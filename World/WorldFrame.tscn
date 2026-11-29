@@ -1,15 +1,43 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://bts41k4xeftnj"]
 
 [ext_resource type="PackedScene" uid="uid://b11dhc2mlx4d4" path="res://Scenes/Hangar.tscn" id="1_hangar"]
+[ext_resource type="LightmapGIData" uid="uid://drkuaagsjk1v7" path="res://World/WorldFrame.lmbake" id="2_5dk7g"]
 [ext_resource type="PackedScene" path="res://World/ControlsViewport.tscn" id="2_controls"]
 [ext_resource type="PackedScene" uid="uid://bx4608scjynpg" path="res://Scenes/Outside.tscn" id="3_outside"]
+[ext_resource type="PackedScene" uid="uid://df3v8ucyursk8" path="res://Scenes/Environment/world_environment.tscn" id="4_environment"]
 
-[node name="WorldFrame" type="Node3D"]
+[node name="WorldFrame" type="Node3D" unique_id=1667841759]
 
-[node name="Hangar" parent="." instance=ExtResource("1_hangar")]
+[node name="WorldEnvironment" parent="." unique_id=648941572 instance=ExtResource("4_environment")]
 
-[node name="Outside" parent="." instance=ExtResource("3_outside")]
+[node name="ReflectionProbe3" parent="WorldEnvironment" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00711516, 2.45419, -10.4383)
+size = Vector3(3.7, 5, 6)
+origin_offset = Vector3(0, 0.5, 0)
 
-[node name="ControlsViewport" parent="." instance=ExtResource("2_controls")]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1400579670]
+transform = Transform3D(0.392858, -0.58053, 0.713195, 0.0693911, 0.792053, 0.606496, -0.916977, -0.188777, 0.351448, 11.6121, 4.52298, 5.27435)
+light_color = Color(1, 0.87451, 0.623529, 1)
+light_energy = 0.7
+light_volumetric_fog_energy = 8.0
+light_bake_mode = 1
+shadow_enabled = true
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 60.0
 
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=344455740]
+quality = 3
+directional = true
+supersampling = true
+max_texture_size = 4096
+generate_probes_subdiv = 3
+light_data = ExtResource("2_5dk7g")
+
+[node name="Hangar" parent="." unique_id=573292624 instance=ExtResource("1_hangar")]
+
+[node name="Outside" parent="." unique_id=1776294941 instance=ExtResource("3_outside")]
+
+[node name="ControlsViewport" parent="." unique_id=831917192 instance=ExtResource("2_controls")]
+
+[editable path="WorldEnvironment"]
 [editable path="Hangar"]

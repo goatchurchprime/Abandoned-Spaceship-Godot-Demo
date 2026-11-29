@@ -1,6 +1,6 @@
-[gd_resource type="Sky" load_steps=3 format=3 uid="uid://136x3a3hbdgh"]
+[gd_resource type="Sky" format=3 uid="uid://136x3a3hbdgh"]
 
-[ext_resource type="Texture2D" path="res://Materials/Sky/woodland_sunset_panorama.png" id="1_woodland"]
+[ext_resource type="Texture2D" uid="uid://ck5udccdvd0io" path="res://Materials/Sky/woodland_sunset_panorama.png" id="1_woodland"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_woodland"]
 panorama = ExtResource("1_woodland")
