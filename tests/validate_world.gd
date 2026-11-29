@@ -52,7 +52,7 @@ func _run() -> void:
 	_assert(fill_light.directional_shadow_mode == DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS, "desktop light uses four shadow cascades")
 	_assert(fill_light.directional_shadow_blend_splits, "desktop shadow cascades blend smoothly")
 	_assert(is_equal_approx(fill_light.directional_shadow_max_distance, 60.0), "desktop shadow range preserves texel density")
-	_assert(is_zero_approx(fill_light.light_volumetric_fog_energy), "directional light does not flatten the hangar with global fog lighting")
+	_assert(is_equal_approx(fill_light.light_volumetric_fog_energy, 8.0), "directional light restores moderated sunlight shafts")
 	_assert(is_zero_approx(fill_light.light_angular_distance), "desktop light avoids variable-width PCSS penumbrae")
 	_assert(is_equal_approx(fill_light.shadow_blur, 1.0), "desktop light avoids an oversized noisy filter kernel")
 	_assert(ProjectSettings.get_setting("rendering/lights_and_shadows/soft_shadow_filter_quality") == 4, "desktop soft-shadow filtering is high quality")
