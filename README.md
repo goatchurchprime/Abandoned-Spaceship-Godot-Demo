@@ -37,18 +37,16 @@ edited locally. Run `MainNetworking.tscn` to join through the Generic XR
 networking stack. The two top-level compositions and OpenXR action map remain
 compatible with Generic XR World; only `World/WorldFrame.tscn` is world-specific.
 
-## XR performance pass
+## Beauty baseline and XR rendering
 
-The XR frame preserves the authored lightmaps, materials, trim sheets, and
-reflection-probe composition while reducing recurring GPU cost:
+The standalone world now preserves the artist's authored beauty composition as
+its default in both solo and networked scenes:
 
-- post-process SSAO, SSIL, glow, TAA, and volumetric fog are absent from the XR
-  environment;
-- lightweight depth fog keeps the hangar's atmosphere;
-- 10,000 dust particles are reduced to 1,200;
-- reflection captures and the avatar fill light do not render dynamic shadows;
-- shadow-only ivy blockers are hidden;
-- reflection-probe resolution is 128 and 4× MSAA keeps foliage edges stable;
+- SSAO, SSIL, glow, TAA, and volumetric fog remain enabled;
+- all 10,000 authored dust particles remain visible;
+- reflection captures, the directional sun, and shadow foliage retain shadows;
+- reflection-probe resolution is raised to 512 and 4× MSAA keeps foliage
+  edges stable;
 - desktop beauty keeps TAA to resolve the authored soft-shadow dithering;
 - the desktop sun uses four blended cascades and high-quality fixed-radius PCF
   filtering, giving the stylized scene a consistent penumbra instead of PCSS's
@@ -56,10 +54,17 @@ reflection-probe composition while reducing recurring GPU cost:
 - multi-bulb fixtures retain their authored illumination but use one central,
   zero-size shadow caster, avoiding overlapping silhouettes that recreate a
   sharp umbra and widening penumbra;
-- the legacy long-range sun spotlight still contributes its authored light but
-  no longer overlays a second noisy shadow on the directional sun;
+- the authored long-range sun spotlight retains its shadow and source size;
+  this shadow is essential because it confines the high-energy sunlight to the
+  hangar opening instead of allowing it to pass through the building;
+- the migrated sun spotlight uses one tenth of its legacy multiplier and the
+  directional fill no longer injects global volumetric light, matching the
+  original contrast while local fixtures retain their authored light shafts;
 - Steam Frame builds disable TAA and select Godot's Mobile renderer through
   platform feature overrides, while desktop keeps Forward+;
+- the controller-mounted world panel reports FPS and frame time, provides
+  Beauty, Balanced, and Performance presets, and independently switches ambient
+  detail, glow, volumetric fog, dynamic shadows, and dust.
 
 The host XR/networking project remains responsible for its GodotEnv manifest,
 addons, XR origin, avatars, and networking. This repository does not vendor or

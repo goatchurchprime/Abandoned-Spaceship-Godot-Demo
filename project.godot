@@ -173,6 +173,10 @@ toggle_run={
 ]
 }
 
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
 [rendering]
 
 textures/vram_compression/import_etc2_astc=true
@@ -180,13 +184,9 @@ anti_aliasing/quality/msaa_3d=2
 anti_aliasing/quality/use_taa=true
 anti_aliasing/quality/use_taa.steam_frame=false
 renderer/rendering_method.steam_frame="mobile"
-reflections/reflection_probes/resolution=128
+reflections/reflection_probes/resolution=512
 lights_and_shadows/soft_shadow_filter_quality=4
 lights_and_shadows/soft_shadow_filter_quality.mobile=0
-
-[physics]
-
-3d/physics_engine="Jolt Physics"
 
 [xr]
 

@@ -270,12 +270,13 @@ spot_angle_attenuation = 1.7411
 [node name="SunSpot" type="SpotLight3D" parent="."]
 transform = Transform3D(0.351634, -0.842606, 0.407882, 0.209378, 0.495459, 0.843019, -0.912422, -0.211033, 0.350644, 39.413, 37.607, 23.481)
 light_color = Color(0.980392, 1, 0.901961, 1)
-light_energy = 1000.0
+light_energy = 100.0
 light_indirect_energy = 100.0
 light_volumetric_fog_energy = 0.0
+light_size = 2.0
 light_specular = 0.0
 light_bake_mode = 1
-shadow_enabled = false
+shadow_enabled = true
 spot_range = 4096.0
 spot_angle = 40.29
 spot_angle_attenuation = 0.000122069
