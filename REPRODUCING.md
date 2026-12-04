@@ -12,13 +12,15 @@ particles, gameplay nodes, or generated collision meshes.
 4. Confirm **Quality: High** and **Max Texture Size: 4096**.
 5. Press **Bake Lightmaps**.
 
-The failing scene contains one 257-triangle Ground mesh and 38 visible ivy
-instances. The remaining imported meshes and vegetation instances are hidden.
+The minimized failing scene contains one 257-triangle Ground mesh and four
+visible ivy scene instances: `Ivy_tall17`, `Ivy_tall18`, `Ivy_tall19`, and
+`Ivy_tall20`. The remaining imported meshes and vegetation instances are
+hidden. All four instances reference the same ivy mesh resource.
 
 ## Actual result
 
-At commit `bf92c41` (tag `crash-ground-plus-38-ivy`), the bake loses the Vulkan
-device, Godot prints its crash backtrace, and the editor aborts with `SIGABRT`.
+At tag `crash-minimal-ivy-quartet`, the bake loses the Vulkan device, Godot
+prints its crash backtrace, and the editor aborts with `SIGABRT`.
 
 The characteristic editor error is:
 
@@ -28,21 +30,29 @@ issue, or the driver resetting itself because it was unresponsive for too long
 (TDR).
 ```
 
-## Boundary/control case
+## Minimality controls
 
-Commit `691ee12` (tag `pass-ground-plus-37-ivy`) is the control. It differs by
-one visibility override: one tall-ivy instance is hidden. The bake completes and
-produces valid lightmap files.
+The four-instance set above crashes, but every subset formed by hiding exactly
+one of those four instances completes successfully with the same project and
+bake settings:
 
-Observed boundary with the same project settings and transforms:
+- `Ivy_tall18` + `Ivy_tall19` + `Ivy_tall20`: passes (`0b891e1`).
+- `Ivy_tall17` + `Ivy_tall19` + `Ivy_tall20`: passes (`18144c7`).
+- `Ivy_tall17` + `Ivy_tall18` + `Ivy_tall20`: passes (`64dbc43`).
+- `Ivy_tall17` + `Ivy_tall18` + `Ivy_tall19`: passes (`d59f642`).
 
-- Ground + 37 ivy instances: passes.
-- Ground + 38 ivy instances: Vulkan device loss and editor crash.
-- Ground + 39 or 40 ivy instances: crashes.
+This makes the quartet one-minimal with respect to removing ivy instances. It
+also rules out a single corrupt mesh: all four use the same mesh resource, each
+smaller subset bakes, and other larger disjoint subsets bake.
 
-This result points to a workload/allocation threshold rather than one corrupt
-mesh: Ground alone, each ivy type alone, Vegetation alone, and several disjoint
-larger geometry groups all baked successfully.
+Earlier tests found that the original larger scene crashed with one transform
+arrangement while an equal-count swap passed. Hybrid position/orientation
+controls both crashed. The failure therefore appears sensitive to the combined
+instance transforms and/or lightmap atlas or ray-tracing arrangement, not just
+to a fixed instance-count threshold.
+
+Historical larger controls remain tagged as `pass-ground-plus-37-ivy` and
+`crash-ground-plus-38-ivy`, but the exact count is not the root condition.
 
 ## Tested system
 
