@@ -1,8 +1,6 @@
-[gd_scene load_steps=19 format=3 uid="uid://b11dhc2mlx4d4"]
+[gd_scene load_steps=17 format=3 uid="uid://b11dhc2mlx4d4"]
 
-[ext_resource type="PackedScene" uid="uid://cmsqjjs56ulbs" path="res://Scenes/Controllers/FreeLookCamera.tscn" id="1_jx7fx"]
 [ext_resource type="PackedScene" uid="uid://df3v8ucyursk8" path="res://Scenes/Environment/world_environment.tscn" id="2_jfjns"]
-[ext_resource type="LightmapGIData" uid="uid://d1g71c1xqsdyp" path="res://Scenes/Hangar.lmbake" id="2_p7gdw"]
 [ext_resource type="PackedScene" uid="uid://ccjmuj0wg0hgi" path="res://Scenes/Environment/space_craft_hangar.tscn" id="4_i7o5f"]
 [ext_resource type="PackedScene" uid="uid://vg8yuihj5huq" path="res://Models/Objects/ivy_tall.tscn" id="6_wgo3n"]
 [ext_resource type="PackedScene" uid="uid://bcsucihl18y5w" path="res://Models/Objects/ivy_wide.tscn" id="7_2udxq"]
@@ -21,15 +19,12 @@
 
 [node name="Hangar" type="Node3D"]
 
-[node name="FreeLookCamera" parent="." instance=ExtResource("1_jx7fx")]
-transform = Transform3D(0.288313, 0, -0.957536, 0, 1, 0, 0.957536, 0, 0.288313, -9.32659, 4.66961, 5.32302)
-
 [node name="LightmapGI" type="LightmapGI" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00251019, -0.0179954, -0.034831)
 interior = true
+quality = 2
 max_texture_size = 4096
 generate_probes_subdiv = 3
-light_data = ExtResource("2_p7gdw")
 
 [node name="WorldEnvironment" parent="." instance=ExtResource("2_jfjns")]
 

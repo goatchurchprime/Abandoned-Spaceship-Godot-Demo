@@ -1,10 +1,9 @@
-[gd_scene load_steps=24 format=3 uid="uid://bx4608scjynpg"]
+[gd_scene load_steps=23 format=3 uid="uid://bx4608scjynpg"]
 
 [ext_resource type="PackedScene" uid="uid://cramov0sgjs8t" path="res://Models/Outside/ground.tscn" id="1_f1peh"]
 [ext_resource type="PackedScene" uid="uid://dxt0tom7neyee" path="res://Models/Distant/distant_ground.tscn" id="2_qwchx"]
 [ext_resource type="PackedScene" uid="uid://c3e6iin7rhno7" path="res://Models/Outside/Trees_Low.tscn" id="3_ykwju"]
 [ext_resource type="PackedScene" uid="uid://bhp5tdut7rfxj" path="res://Models/Outside/Tree.tscn" id="4_iqpf7"]
-[ext_resource type="LightmapGIData" uid="uid://c8xalx0q85dih" path="res://Scenes/Outside.lmbake" id="5_ced55"]
 [ext_resource type="ArrayMesh" uid="uid://ifblllssjegs" path="res://Models/Distant/Meshes/Distant_Tree_Proxy_Group.res" id="5_qxivf"]
 [ext_resource type="Script" path="res://Scripts/DestroyOnLoad.gd" id="6_lfii7"]
 [ext_resource type="PackedScene" uid="uid://d3lcvmcetlpw1" path="res://Models/Outside/ferns_Low.tscn" id="6_q0ult"]
@@ -820,10 +819,9 @@ skeleton = NodePath("../..")
 
 [node name="LightmapGI" type="LightmapGI" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00349903, -0.0158281, 0.00374985)
-quality = 0
+quality = 2
 max_texture_size = 4096
 generate_probes_subdiv = 1
-light_data = ExtResource("5_ced55")
 
 [node name="InvisibleWall" type="StaticBody3D" parent="."]
 
