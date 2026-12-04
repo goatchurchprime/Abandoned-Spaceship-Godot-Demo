@@ -54,7 +54,6 @@ data = PackedVector3Array(0.8, 0, -0.2, 1.0349, 12, 0, 1, 0, 0, 0.8, 0, -0.2, 0.
 [node name="SpaceCraftHangar" instance=ExtResource("1_nrulx")]
 
 [node name="Ground" parent="." index="0"]
-visible = false
 material_override = ExtResource("2_jexqu")
 gi_lightmap_scale = 2
 
@@ -65,7 +64,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1076, -0.520471, -5.3398)
 shape = SubResource("BoxShape3D_enpou")
 
 [node name="LandingGear" parent="." index="1"]
-visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="LandingGear" index="0"]
 
@@ -73,7 +71,6 @@ visible = false
 shape = SubResource("ConcavePolygonShape3D_fo3a0")
 
 [node name="LandingGear001" parent="." index="2"]
-visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="LandingGear001" index="0"]
 
@@ -81,7 +78,6 @@ visible = false
 shape = SubResource("ConcavePolygonShape3D_s1fnd")
 
 [node name="LandingGear002" parent="." index="3"]
-visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="LandingGear002" index="0"]
 
@@ -89,7 +85,6 @@ visible = false
 shape = SubResource("ConcavePolygonShape3D_84xo6")
 
 [node name="Ramp" parent="." index="4"]
-visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ramp" index="0"]
 
@@ -97,7 +92,6 @@ visible = false
 shape = SubResource("ConcavePolygonShape3D_egktg")
 
 [node name="Ship_bumper" parent="." index="5"]
-visible = false
 gi_lightmap_scale = 1
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ship_bumper" index="0"]
@@ -106,7 +100,6 @@ gi_lightmap_scale = 1
 shape = SubResource("ConcavePolygonShape3D_uealb")
 
 [node name="Ship_Armor" parent="." index="6"]
-visible = false
 gi_lightmap_scale = 1
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ship_Armor" index="0"]
@@ -115,7 +108,6 @@ gi_lightmap_scale = 1
 shape = SubResource("ConcavePolygonShape3D_7wjra")
 
 [node name="Ship_body" parent="." index="7"]
-visible = false
 gi_lightmap_scale = 1
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ship_body" index="0"]
@@ -124,7 +116,6 @@ gi_lightmap_scale = 1
 shape = SubResource("ConcavePolygonShape3D_p8lmh")
 
 [node name="Piston" parent="." index="8"]
-visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Piston" index="0"]
 
@@ -132,13 +123,70 @@ visible = false
 shape = SubResource("ConcavePolygonShape3D_qtfon")
 
 [node name="Ceiling" parent="." index="9"]
+visible = false
 surface_material_override/0 = ExtResource("2_jexqu")
 
-[node name="Ceiling001" parent="." index="16"]
+[node name="CeilingBeam2" parent="." index="10"]
+visible = false
+
+[node name="CeilingBeam" parent="." index="11"]
+visible = false
+
+[node name="CeilingBeam_001" parent="." index="12"]
+visible = false
+
+[node name="CeilingBeam2_001" parent="." index="13"]
+visible = false
+
+[node name="CeilingBeam2_002" parent="." index="14"]
+visible = false
+
+[node name="CeilingBeam2_003" parent="." index="15"]
+visible = false
+
+[node name="Ceiling_001" parent="." index="16"]
+visible = false
 surface_material_override/0 = ExtResource("2_jexqu")
 
-[node name="Ceiling002" parent="." index="24"]
+[node name="CeilingCrossbeam" parent="." index="17"]
+visible = false
+
+[node name="CeilingCrossbeam_001" parent="." index="18"]
+visible = false
+
+[node name="CeilingCrossbeam_002" parent="." index="19"]
+visible = false
+
+[node name="CeilingBeam_002" parent="." index="20"]
+visible = false
+
+[node name="CeilingBeam2_004" parent="." index="21"]
+visible = false
+
+[node name="CeilingBeam2_005" parent="." index="22"]
+visible = false
+
+[node name="CeilingBeam2_006" parent="." index="23"]
+visible = false
+
+[node name="Ceiling_002" parent="." index="24"]
+visible = false
 surface_material_override/0 = ExtResource("2_jexqu")
+
+[node name="Wall_001" parent="." index="25"]
+visible = false
+
+[node name="Wall_002" parent="." index="26"]
+visible = false
+
+[node name="Wall_003" parent="." index="27"]
+visible = false
+
+[node name="Wall_004" parent="." index="28"]
+visible = false
+
+[node name="Wall_005" parent="." index="29"]
+visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall001" index="0"]
 
@@ -166,7 +214,11 @@ shape = SubResource("ConcavePolygonShape3D_o055d")
 shape = SubResource("ConcavePolygonShape3D_5vlgx")
 
 [node name="Pillar" parent="." index="30"]
+visible = false
 surface_material_override/0 = ExtResource("2_jexqu")
+
+[node name="Wall_006" parent="." index="31"]
+visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Pillar" index="0"]
 
