@@ -54,6 +54,7 @@ data = PackedVector3Array(0.8, 0, -0.2, 1.0349, 12, 0, 1, 0, 0, 0.8, 0, -0.2, 0.
 [node name="SpaceCraftHangar" instance=ExtResource("1_nrulx")]
 
 [node name="Ground" parent="." index="0"]
+visible = false
 material_override = ExtResource("2_jexqu")
 gi_lightmap_scale = 2
 
@@ -63,20 +64,32 @@ gi_lightmap_scale = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1076, -0.520471, -5.3398)
 shape = SubResource("BoxShape3D_enpou")
 
+[node name="LandingGear" parent="." index="1"]
+visible = false
+
 [node name="StaticBody3D" type="StaticBody3D" parent="LandingGear" index="0"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LandingGear/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_fo3a0")
+
+[node name="LandingGear001" parent="." index="2"]
+visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="LandingGear001" index="0"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LandingGear001/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_s1fnd")
 
+[node name="LandingGear002" parent="." index="3"]
+visible = false
+
 [node name="StaticBody3D" type="StaticBody3D" parent="LandingGear002" index="0"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LandingGear002/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_84xo6")
+
+[node name="Ramp" parent="." index="4"]
+visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ramp" index="0"]
 
@@ -84,6 +97,7 @@ shape = SubResource("ConcavePolygonShape3D_84xo6")
 shape = SubResource("ConcavePolygonShape3D_egktg")
 
 [node name="Ship_bumper" parent="." index="5"]
+visible = false
 gi_lightmap_scale = 1
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ship_bumper" index="0"]
@@ -92,6 +106,7 @@ gi_lightmap_scale = 1
 shape = SubResource("ConcavePolygonShape3D_uealb")
 
 [node name="Ship_Armor" parent="." index="6"]
+visible = false
 gi_lightmap_scale = 1
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ship_Armor" index="0"]
@@ -100,12 +115,16 @@ gi_lightmap_scale = 1
 shape = SubResource("ConcavePolygonShape3D_7wjra")
 
 [node name="Ship_body" parent="." index="7"]
+visible = false
 gi_lightmap_scale = 1
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ship_body" index="0"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ship_body/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_p8lmh")
+
+[node name="Piston" parent="." index="8"]
+visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Piston" index="0"]
 
