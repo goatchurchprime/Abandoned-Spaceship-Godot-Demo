@@ -1,21 +1,12 @@
-[gd_scene load_steps=17 format=3 uid="uid://b11dhc2mlx4d4"]
+[gd_scene load_steps=8 format=3 uid="uid://b11dhc2mlx4d4"]
 
 [ext_resource type="PackedScene" uid="uid://df3v8ucyursk8" path="res://Scenes/Environment/world_environment.tscn" id="2_jfjns"]
 [ext_resource type="PackedScene" uid="uid://ccjmuj0wg0hgi" path="res://Scenes/Environment/space_craft_hangar.tscn" id="4_i7o5f"]
 [ext_resource type="PackedScene" uid="uid://vg8yuihj5huq" path="res://Models/Objects/ivy_tall.tscn" id="6_wgo3n"]
 [ext_resource type="PackedScene" uid="uid://bcsucihl18y5w" path="res://Models/Objects/ivy_wide.tscn" id="7_2udxq"]
 [ext_resource type="PackedScene" uid="uid://cbjctyhuj0xmc" path="res://Models/Objects/ivy_corner.tscn" id="8_n1cca"]
-[ext_resource type="PackedScene" uid="uid://cs4npuq7uy78y" path="res://Scenes/Environment/objects.tscn" id="9_g5xi8"]
 [ext_resource type="PackedScene" uid="uid://dxdi4u4735wnl" path="res://Models/Objects/fern.tscn" id="9_hiq3b"]
-[ext_resource type="PackedScene" uid="uid://x4wqam8k4bq3" path="res://Scenes/Environment/dust_particles.tscn" id="11_kax4s"]
-[ext_resource type="PackedScene" uid="uid://ddyscklcphe25" path="res://Models/Objects/ivy2_shadowcaster.tscn" id="12_saeyw"]
-[ext_resource type="PackedScene" uid="uid://dncguvff05q2p" path="res://Models/Objects/doorway.tscn" id="13_iiwt1"]
-[ext_resource type="PackedScene" uid="uid://bvs0ds1autal4" path="res://Models/Objects/doorConsole.tscn" id="16_eiia2"]
-[ext_resource type="PackedScene" uid="uid://xf5syq4i2ahe" path="res://Models/Objects/Arcade.tscn" id="17_ddnpo"]
-[ext_resource type="PackedScene" uid="uid://8i3ub1lfxbgi" path="res://Models/Objects/can.tscn" id="21_5xkk4"]
 [ext_resource type="PackedScene" uid="uid://cvi0md4h0tigc" path="res://Scenes/Environment/lights.tscn" id="33_bgp0h"]
-[ext_resource type="PackedScene" uid="uid://bwyjsy0qxpt5j" path="res://Models/Objects/ArcadeBroken.tscn" id="33_oivq7"]
-[ext_resource type="PackedScene" uid="uid://blkf2n5onfgjs" path="res://Models/Objects/hammock.tscn" id="34_ybw4i"]
 
 [node name="Hangar" type="Node3D"]
 
@@ -345,58 +336,6 @@ skeleton = NodePath("../..")
 transform = Transform3D(-0.519163, -0.0161803, -0.969643, -2.88797e-09, 1.09985, -0.018353, 0.969778, -0.00866202, -0.519091, 6.208, 0.130542, -5.37285)
 skeleton = NodePath("../..")
 
-[node name="Objects" parent="." instance=ExtResource("9_g5xi8")]
-visible = false
-
-[node name="Can" parent="Objects" instance=ExtResource("21_5xkk4")]
-transform = Transform3D(-0.991411, 0, -0.130786, 0, 1, 0, 0.130786, 0, -0.991411, -3.13423, 0, -13.2814)
-skeleton = NodePath("../..")
-
-[node name="Can2" parent="Objects" instance=ExtResource("21_5xkk4")]
-transform = Transform3D(0.747624, 0, -0.664122, 0, 1, 0, 0.664122, 0, 0.747624, -2.90911, 0, -13.4031)
-skeleton = NodePath("../..")
-
-[node name="Can3" parent="Objects" instance=ExtResource("21_5xkk4")]
-transform = Transform3D(0.780812, 0, -0.624766, 0, 1, 0, 0.624766, 0, 0.780812, -2.74039, 0, -13.3137)
-skeleton = NodePath("../..")
-
-[node name="Can4" parent="Objects" instance=ExtResource("21_5xkk4")]
-transform = Transform3D(-0.440112, 0, 0.897943, 0, 1, 0, -0.897943, 0, -0.440112, -2.89079, 0, -13.1712)
-skeleton = NodePath("../..")
-
-[node name="Can5" parent="Objects" instance=ExtResource("21_5xkk4")]
-transform = Transform3D(0.171706, 0, -0.985148, 0, 1, 0, 0.985148, 0, 0.171706, -2.23466, 0, -13.0339)
-skeleton = NodePath("../..")
-
-[node name="Can6" parent="Objects" instance=ExtResource("21_5xkk4")]
-transform = Transform3D(0.760893, 0, 0.648877, 0, 1, 0, -0.648877, 0, 0.760893, -3.19617, 0, -13.5572)
-skeleton = NodePath("../..")
-
-[node name="Can7" parent="Objects" instance=ExtResource("21_5xkk4")]
-transform = Transform3D(-0.198085, 0, 0.980185, 0, 1, 0, -0.980185, 0, -0.198085, -1.65744, 0, -13.8366)
-skeleton = NodePath("../..")
-
-[node name="Can8" parent="Objects" instance=ExtResource("21_5xkk4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.44746, 0, -13.8024)
-skeleton = NodePath("../..")
-
-[node name="Can9" parent="Objects" instance=ExtResource("21_5xkk4")]
-transform = Transform3D(0.614203, 0, 0.789148, 0, 1, 0, -0.789148, 0, 0.614203, -1.58222, 0, -13.6922)
-skeleton = NodePath("../..")
-
-[node name="Can10" parent="Objects" instance=ExtResource("21_5xkk4")]
-transform = Transform3D(0.664539, 0, 0.747253, 0, 1, 0, -0.747253, 0, 0.664539, -4.53156, 0, -12.9279)
-skeleton = NodePath("../..")
-
-[node name="Can11" parent="Objects" instance=ExtResource("21_5xkk4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34354, 0.708389, -12.5339)
-skeleton = NodePath("../..")
-
-[node name="Can12" parent="Objects" instance=ExtResource("21_5xkk4")]
-transform = Transform3D(-0.619902, 0, -0.784679, 0, 1, 0, 0.784679, 0, -0.619902, -1.54462, 0.18962, -13.7673)
-skeleton = NodePath("../..")
-
-[node name="DustParticles" parent="." instance=ExtResource("11_kax4s")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.392858, -0.58053, 0.713195, 0.0693911, 0.792053, 0.606496, -0.916977, -0.188777, 0.351448, 11.6121, 4.52298, 5.27435)
@@ -408,47 +347,6 @@ light_bake_mode = 0
 shadow_enabled = true
 directional_shadow_mode = 0
 
-[node name="Blockers" type="Node3D" parent="."]
-visible = false
-
-[node name="Ivy_ShadowMesh" parent="Blockers" instance=ExtResource("12_saeyw")]
-transform = Transform3D(0.414111, 0, -1.54548, 0, 1.6, 0, 1.54548, 0, 0.414111, 8.73398, 12.4413, 1.77299)
-
-[node name="Ivy_ShadowMesh2" parent="Blockers" instance=ExtResource("12_saeyw")]
-transform = Transform3D(0.414111, 0, -1.54548, 0, 1.6, 0, 1.54548, 0, 0.414111, 8.73398, 11.2394, 0.492696)
-
-[node name="Ivy_ShadowMesh3" parent="Blockers" instance=ExtResource("12_saeyw")]
-transform = Transform3D(0.414111, 0, -1.54548, 0, 1.6, 0, 1.54548, 0, 0.414111, 8.73398, 10.0735, 1.62965)
-
-[node name="Ivy_ShadowMesh6" parent="Blockers" instance=ExtResource("12_saeyw")]
-transform = Transform3D(0.776459, 0, -2.89778, 0, 3, 0, 2.89778, 0, 0.776459, 8.73398, 15.477, 1.44584)
-
-[node name="Ivy_ShadowMesh4" parent="Blockers" instance=ExtResource("12_saeyw")]
-transform = Transform3D(0.414111, 0, -1.54548, 0, 1.6, 0, 1.54548, 0, 0.414111, 8.73398, 12.0151, 8.17938)
-
-[node name="Ivy_ShadowMesh5" parent="Blockers" instance=ExtResource("12_saeyw")]
-transform = Transform3D(0.414111, 0, -1.54548, 0, 1.6, 0, 1.54548, 0, 0.414111, 8.73398, 11.639, 2.78348)
-
-[node name="Doorway" parent="." instance=ExtResource("13_iiwt1")]
-visible = false
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.5067, 0, 3.67641)
-
-[node name="DoorConsole" parent="." instance=ExtResource("16_eiia2")]
-visible = false
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.923291, 3.84225, -13.2868)
-
-[node name="Arcade" parent="." instance=ExtResource("17_ddnpo")]
-visible = false
-transform = Transform3D(-0.0377325, -0.0681182, 0.996963, -0.0423689, 0.996886, 0.0665093, -0.998389, -0.0397307, -0.0405011, -5.07061, -0.0206956, -11.8211)
-
-[node name="ArcadeBroken" parent="." instance=ExtResource("33_oivq7")]
-visible = false
-transform = Transform3D(0.860125, -0.30094, 0.41185, -0.231806, 0.488613, 0.841144, -0.454369, -0.818958, 0.350509, -5.61479, 0.455646, -13.9699)
-
-[node name="Hammock" parent="." instance=ExtResource("34_ybw4i")]
-visible = false
-transform = Transform3D(0.105188, 0, 0.994452, 0, 1, 0, -0.994452, 0, 0.105188, -4.32956, 1.75846, -14.1021)
-surface_material_override/0 = null
 
 [node name="Lights" parent="." instance=ExtResource("33_bgp0h")]
 visible = true
