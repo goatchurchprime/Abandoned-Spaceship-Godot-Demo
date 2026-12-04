@@ -38,7 +38,6 @@ transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 7.51125, 11.8787, -1.60
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall3" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 8.79154, 5.94379, 8.64791)
 skeleton = NodePath("../../..")
 
