@@ -29,83 +29,68 @@ origin_offset = Vector3(0, 0.5, 0)
 [node name="Vegetation" type="Node3D" parent="."]
 
 [node name="Ivy_tall" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 7.71304, 10.717, 3.09917)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall2" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 7.51125, 11.8787, -1.60145)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall3" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 8.79154, 5.94379, 8.64791)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall4" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 8.79154, 12.6228, 8.64791)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall5" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(-0.882538, 0.0546233, 0.654326, 0.0600688, 1.09831, -0.0106678, -0.653849, 0.0271726, -0.884162, 7.45236, 4.50922, -1.72984)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall6" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0.290849, 7.43727, 8.64063)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall7" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(0.288019, 0, -1.06162, 0, 1.1, 0, 1.06162, 0, 0.288019, -1.71363, 5.7377, 9.07471)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall8" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(-1.03617, 0, -0.369268, 0, 1.1, 0, 0.369268, 0, -1.03617, 7.48316, 6.12357, -8.62542)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall9" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(-1.03617, 0, -0.369268, 0, 1.1, 0, 0.369268, 0, -1.03617, 7.48316, 8.18449, -2.52149)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall15" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(-1.03617, 0, -0.369268, 0, 1.1, 0, 0.369268, 0, -1.03617, -27.3312, 10.6974, -0.884677)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall16" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(-0.225192, 0, -1.07671, 0, 1.1, 0, 1.07671, 0, -0.225192, -27.3312, 10.6974, 8.58342)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall23" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(1.09259, 0, 0.127498, 0, 1.1, 0, -0.127498, 0, 1.09259, -28.4116, 13.0404, 1.7151)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall17" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(0.225192, 9.61651e-08, 1.07671, 1.96869e-08, -1.1, 9.41286e-08, 1.07671, 0, -0.225192, -27.3312, 0.597459, 8.58342)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall18" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(0.225192, 9.61651e-08, 1.07671, 1.96869e-08, -1.1, 9.41286e-08, 1.07671, 0, -0.225192, -27.3312, 0.597459, -0.956714)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall19" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(0.225192, 9.61651e-08, 1.07671, 1.96869e-08, -1.1, 9.41286e-08, 1.07671, 0, -0.225192, -28.8521, 0.597459, 0.765592)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall20" parent="Vegetation" instance=ExtResource("6_wgo3n")]
 visible = true
-transform = Transform3D(1.08167, -0.00457831, -0.199944, 0.0122373, -1.09614, 0.0913015, -0.199622, -0.0920038, -1.07782, -28.219, 0.597459, 6.80071)
+transform = Transform3D(0.224768, 0.0848114, 1.07345, 0.01079, -1.0967, 0.08439, 1.07674, -0.00671417, -0.224926, -28.219, 0.597459, 6.80071)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall21" parent="Vegetation" instance=ExtResource("6_wgo3n")]
