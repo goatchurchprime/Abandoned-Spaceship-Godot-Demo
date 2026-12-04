@@ -1,4 +1,4 @@
-# Godot 4.7.2 LightmapGI Vulkan device-loss reproducer
+# Godot 4.7.2/4.8 RC 1 LightmapGI Vulkan device-loss reproducer
 
 This is a native-Godot reproducer for a deterministic LightmapGI editor crash.
 It contains no addons, XR, networking, audio, GodotEnv, Pavlaka integration,
@@ -6,7 +6,7 @@ particles, gameplay nodes, or generated collision meshes.
 
 ## Reproduction
 
-1. Run Godot 4.7.2 stable with the Vulkan Forward+ renderer.
+1. Run Godot 4.7.2 stable or Godot 4.8 RC 1 with the Vulkan Forward+ renderer.
 2. Open `Scenes/Hangar.tscn`.
 3. Select `LightmapGI`.
 4. Confirm **Quality: High** and **Max Texture Size: 4096**.
@@ -20,7 +20,8 @@ hidden. All four instances reference the same ivy mesh resource.
 ## Actual result
 
 At tag `crash-minimal-ivy-quartet`, the bake loses the Vulkan device, Godot
-prints its crash backtrace, and the editor aborts with `SIGABRT`.
+prints its crash backtrace, and the editor aborts with `SIGABRT`. This occurs
+with both Godot 4.7.2 stable and Godot 4.8 RC 1.
 
 The characteristic editor error is:
 
@@ -56,7 +57,8 @@ Historical larger controls remain tagged as `pass-ground-plus-37-ivy` and
 
 ## Tested system
 
-- Godot: 4.7.2 stable official, commit `ed1daf0bf001b61586d9930840f2f1394092c079`
+- Godot 4.7.2 stable official, commit `ed1daf0bf001b61586d9930840f2f1394092c079`: crashes.
+- Godot 4.8 RC 1 official, commit `7c97c2977`: crashes with `SIGABRT` on the same minimized scene.
 - OS: SteamOS (`holo`), Linux `7.2.15-valve1-nofrl-1-neptune-72-g904927b2f2ed`
 - GPU: AMD Steam Machine, Navi 33 (`1002:7481`)
 - Vulkan driver: RADV, Mesa 26.2.0-devel (`git-9e72b0a6cc`)
