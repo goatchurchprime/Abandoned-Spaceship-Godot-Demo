@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Abandoned Spaceship Lightmap Crash Repro"
-run/main_scene="res://Scenes/Hangar.tscn"
+run/main_scene="res://Scenes/CrashBakeWorld.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]
