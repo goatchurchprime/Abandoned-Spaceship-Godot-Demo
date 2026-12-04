@@ -104,17 +104,14 @@ transform = Transform3D(0.225192, 9.61651e-08, 1.07671, 1.96869e-08, -1.1, 9.412
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall20" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(0.224768, 0.0848114, 1.07345, 0.01079, -1.0967, 0.08439, 1.07674, -0.00671417, -0.224926, -28.219, 0.597459, 6.80071)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall21" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(1.08167, -0.00457831, -0.199944, 0.0122373, -1.09614, 0.0913015, -0.199622, -0.0920038, -1.07782, -27.78, 0.597459, 7.58579)
 skeleton = NodePath("../../..")
 
 [node name="Ivy_tall22" parent="Vegetation" instance=ExtResource("6_wgo3n")]
-visible = true
 transform = Transform3D(1.08662, -0.0541598, -0.162272, -0.0758158, -1.08781, -0.144614, -0.153354, 0.154038, -1.07831, -27.6256, 0.152892, 0.559672)
 skeleton = NodePath("../../..")
 
